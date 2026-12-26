@@ -1,0 +1,2214 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#050711">
+<title>2027 새해 카운트다운 · 뉴스 라이브 4</title>
+<meta name="description" content="2027년 새해까지 남은 시간을 0.1초 단위로 세고, YTN·연합뉴스TV·KBS News·MBCNEWS 라이브를 한 화면에서 동시에 봅니다.">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<style>
+  :root {
+    --bg: #050711;
+    --bg-2: #080c1d;
+    --panel: rgba(14, 19, 43, .76);
+    --panel-2: rgba(10, 14, 33, .9);
+    --stroke: rgba(160, 176, 255, .16);
+    --stroke-2: rgba(190, 204, 255, .28);
+    --text: #f6f8ff;
+    --muted: #9aa7cb;
+    --dim: #707da6;
+    --gold: #ffd166;
+    --gold-2: #ff9f43;
+    --pink: #fb7185;
+    --violet: #a78bfa;
+    --indigo: #6d6cff;
+    --cyan: #67e8f9;
+    --green: #34d399;
+    --radius-xl: 26px;
+    --radius-lg: 18px;
+    --shadow-panel: 0 24px 70px rgba(0, 0, 0, .5), inset 0 1px 0 rgba(255, 255, 255, .06);
+    --font: "Pretendard Variable", Pretendard, "Noto Sans KR", "Apple SD Gothic Neo", "Malgun Gothic", system-ui, -apple-system, sans-serif;
+    --font-num: "Pretendard Variable", "Segoe UI", "SF Pro Display", "Noto Sans KR", system-ui, sans-serif;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; }
+  html { height: 100%; }
+  body {
+    margin: 0;
+    min-height: 100vh;
+    min-height: 100dvh;
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--font);
+    font-size: 14px;
+    line-height: 1.4;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+    overflow-x: hidden;
+  }
+  body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: -3;
+    background:
+      radial-gradient(ellipse 72% 58% at 12% 8%, rgba(99, 102, 241, .30), transparent 62%),
+      radial-gradient(ellipse 56% 52% at 88% 10%, rgba(236, 72, 153, .16), transparent 62%),
+      radial-gradient(ellipse 62% 62% at 70% 98%, rgba(34, 211, 238, .14), transparent 64%),
+      linear-gradient(160deg, #050711 0%, #070b1b 46%, #04050d 100%);
+  }
+  body::after {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: -2;
+    pointer-events: none;
+    background-image:
+      linear-gradient(rgba(255, 255, 255, .022) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255, 255, 255, .022) 1px, transparent 1px);
+    background-size: 58px 58px;
+    -webkit-mask-image: radial-gradient(ellipse at center, black 26%, transparent 86%);
+    mask-image: radial-gradient(ellipse at center, black 26%, transparent 86%);
+  }
+  button, input, select { font-family: inherit; }
+  button, a { -webkit-tap-highlight-color: transparent; }
+  a { color: inherit; }
+  :focus-visible { outline: 2px solid rgba(255, 209, 102, .92); outline-offset: 2px; }
+  [hidden] { display: none !important; }
+
+  .sr-only {
+    position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+    overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0;
+  }
+
+  .ico { width: 16px; height: 16px; flex: none; display: block; }
+
+  .bg-glow {
+    position: fixed;
+    z-index: -1;
+    width: 420px; height: 420px;
+    border-radius: 50%;
+    filter: blur(110px);
+    opacity: .28;
+    pointer-events: none;
+  }
+  .bg-glow.g1 { left: -170px; top: 30%; background: #635bff; }
+  .bg-glow.g2 { right: -180px; top: 8%; background: #f472b6; opacity: .16; }
+
+  .glass {
+    background: linear-gradient(155deg, rgba(20, 27, 58, .78), rgba(8, 11, 26, .88));
+    border: 1px solid var(--stroke);
+    box-shadow: var(--shadow-panel);
+    -webkit-backdrop-filter: blur(20px);
+    backdrop-filter: blur(20px);
+  }
+
+  .app {
+    position: relative;
+    z-index: 1;
+    width: 100%;
+    max-width: 1480px;
+    min-height: 100vh;
+    min-height: 100dvh;
+    margin: 0 auto;
+    padding: 14px 20px 10px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  /* ───────── Top bar ───────── */
+  .topbar {
+    flex: none;
+    height: 46px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+    padding: 0 4px;
+  }
+  .brand { display: flex; align-items: center; gap: 11px; min-width: 0; }
+  .brand-mark {
+    width: 38px; height: 38px;
+    flex: none;
+    border-radius: 12px;
+    display: grid;
+    place-items: center;
+    color: #211304;
+    background: linear-gradient(140deg, #ffe6a2 0%, #ffba52 52%, #ff884c 100%);
+    box-shadow: 0 8px 26px rgba(255, 170, 70, .32), inset 0 1px 0 rgba(255, 255, 255, .72);
+  }
+  .brand-mark .ico { width: 21px; height: 21px; }
+  .brand-copy { min-width: 0; }
+  .brand-title {
+    font-family: var(--font-num);
+    font-size: 16px;
+    font-weight: 800;
+    letter-spacing: .025em;
+    line-height: 1.15;
+    white-space: nowrap;
+  }
+  .brand-title strong {
+    font-weight: 900;
+    background: linear-gradient(100deg, #fff2c8, #ffc15e 70%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+  .brand-title span { color: #fff; letter-spacing: .12em; font-size: .84em; }
+  .brand-sub {
+    margin-top: 3px;
+    font-size: 10.5px;
+    color: var(--muted);
+    white-space: nowrap;
+  }
+  .top-meta { display: flex; align-items: center; gap: 8px; flex: none; }
+  .status-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    padding: 6px 11px;
+    border-radius: 999px;
+    border: 1px solid rgba(52, 211, 153, .22);
+    background: rgba(52, 211, 153, .075);
+    color: #8df0c8;
+    font-family: var(--font-num);
+    font-size: 10.5px;
+    font-weight: 800;
+    letter-spacing: .11em;
+    white-space: nowrap;
+  }
+  .status-pill i {
+    width: 6px; height: 6px; border-radius: 50%; background: #34d399;
+    box-shadow: 0 0 0 4px rgba(52, 211, 153, .13);
+    animation: pulseDot 1.7s ease-in-out infinite;
+  }
+  .kst-clock {
+    padding: 6px 11px;
+    border-radius: 999px;
+    border: 1px solid rgba(255, 255, 255, .07);
+    background: rgba(255, 255, 255, .04);
+    color: var(--muted);
+    font-family: var(--font-num);
+    font-size: 11.5px;
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+  }
+
+  /* ───────── Main layout ───────── */
+  .main {
+    flex: 1;
+    min-height: 0;
+    display: grid;
+    grid-template-columns: 344px minmax(0, 1fr);
+    gap: 14px;
+    align-items: stretch;
+  }
+
+  /* ───────── Hero countdown ───────── */
+  .hero {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    border-radius: var(--radius-xl);
+    padding: 18px 16px 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 11px;
+  }
+  .hero::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -2;
+    background:
+      radial-gradient(ellipse 100% 54% at 20% 0%, rgba(255, 209, 102, .10), transparent 68%),
+      radial-gradient(ellipse 90% 55% at 100% 100%, rgba(109, 108, 255, .16), transparent 70%);
+    pointer-events: none;
+  }
+  .hero::after {
+    content: "2027";
+    position: absolute;
+    right: -10px;
+    bottom: -28px;
+    z-index: -1;
+    font-family: var(--font-num);
+    font-size: 116px;
+    font-weight: 900;
+    letter-spacing: -.09em;
+    line-height: 1;
+    color: rgba(255, 255, 255, .028);
+    pointer-events: none;
+  }
+  .eyebrow {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-family: var(--font-num);
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: .17em;
+    color: var(--gold);
+  }
+  .eyebrow .ico { width: 13px; height: 13px; }
+  .hero h1 {
+    margin: 5px 0 0;
+    font-size: 20px;
+    font-weight: 800;
+    letter-spacing: -.025em;
+    line-height: 1.18;
+  }
+  .selected-city-line {
+    margin-top: 8px;
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+  }
+  .selected-city { font-size: 13px; font-weight: 700; color: #fff; }
+  .selected-date { font-family: var(--font-num); font-size: 11.5px; color: var(--muted); font-variant-numeric: tabular-nums; }
+
+  .countdown {
+    display: flex;
+    align-items: stretch;
+    gap: 5px;
+    margin-top: 2px;
+  }
+  .cd-cell {
+    flex: 1 1 0;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 10px 3px 8px;
+    border-radius: 14px;
+    border: 1px solid rgba(255, 255, 255, .085);
+    background: linear-gradient(180deg, rgba(255, 255, 255, .075), rgba(255, 255, 255, .025));
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, .075);
+    transition: border-color .25s, background .25s, box-shadow .25s;
+  }
+  .cd-cell.days { flex: .82 1 0; }
+  .cd-cell.sec { flex: 1.42 1 0; }
+  .cd-val {
+    display: flex;
+    align-items: baseline;
+    font-family: var(--font-num);
+    font-size: clamp(32px, 2.85vw, 44px);
+    font-weight: 800;
+    line-height: 1;
+    letter-spacing: -.045em;
+    font-variant-numeric: tabular-nums;
+    background: linear-gradient(180deg, #ffffff 18%, #ffe7b0 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    white-space: nowrap;
+  }
+  .cd-tenths {
+    margin-left: 1px;
+    font-size: .54em;
+    font-weight: 700;
+    letter-spacing: -.02em;
+    background: none;
+    -webkit-text-fill-color: var(--gold);
+    color: var(--gold);
+  }
+  .cd-label {
+    margin-top: 5px;
+    font-size: 9.5px;
+    font-weight: 600;
+    letter-spacing: .14em;
+    color: var(--muted);
+  }
+  .countdown.is-test .cd-cell {
+    border-color: rgba(167, 139, 250, .32);
+    background: linear-gradient(180deg, rgba(167, 139, 250, .14), rgba(109, 108, 255, .05));
+  }
+  .countdown.final-ten .cd-cell {
+    border-color: rgba(255, 180, 80, .58);
+    background: linear-gradient(180deg, rgba(255, 184, 77, .22), rgba(255, 90, 90, .08));
+    animation: finalPulse .55s ease-in-out infinite alternate;
+  }
+  .countdown.final-ten .cd-val {
+    background: linear-gradient(180deg, #fff 8%, #ffd166 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+  }
+  .countdown.is-zero .cd-cell {
+    border-color: rgba(103, 232, 249, .36);
+    background: linear-gradient(180deg, rgba(103, 232, 249, .12), rgba(99, 102, 241, .06));
+  }
+
+  .test-note {
+    margin-top: -2px;
+    padding: 7px 9px;
+    border-radius: 10px;
+    border: 1px solid rgba(255, 209, 102, .22);
+    background: rgba(255, 209, 102, .08);
+    color: var(--gold);
+    font-size: 11.5px;
+    text-align: center;
+    line-height: 1.35;
+  }
+
+  .city-list { display: flex; flex-direction: column; gap: 5px; }
+  .city-btn {
+    width: 100%;
+    appearance: none;
+    border: 1px solid rgba(255, 255, 255, .055);
+    background: rgba(255, 255, 255, .032);
+    color: var(--text);
+    border-radius: 11px;
+    padding: 7px 10px 6px;
+    text-align: left;
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    transition: background .18s, border-color .18s, transform .18s;
+  }
+  .city-btn:hover { background: rgba(255, 255, 255, .06); border-color: rgba(255, 255, 255, .12); }
+  .city-btn.active {
+    background: linear-gradient(110deg, rgba(255, 209, 102, .16), rgba(109, 108, 255, .10));
+    border-color: rgba(255, 209, 102, .42);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, .08), 0 6px 20px rgba(0, 0, 0, .15);
+  }
+  .city-top { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; }
+  .city-name { font-size: 12px; font-weight: 750; letter-spacing: -.01em; white-space: nowrap; }
+  .city-code { font-family: var(--font-num); font-size: 9px; font-weight: 700; letter-spacing: .07em; color: var(--muted); margin-left: 2px; }
+  .city-local { font-family: var(--font-num); font-size: 9.5px; color: var(--dim); font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .city-remain {
+    font-family: var(--font-num);
+    font-size: 11.5px;
+    font-weight: 650;
+    color: #dfe6ff;
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+  }
+  .city-btn.active .city-remain { color: #fff2cc; }
+  .city-btn.done .city-remain { color: var(--cyan); }
+  .city-bar {
+    display: block;
+    height: 3px;
+    margin-top: 4px;
+    border-radius: 99px;
+    background: rgba(255, 255, 255, .075);
+    overflow: hidden;
+  }
+  .city-bar i {
+    display: block;
+    height: 100%;
+    width: 0;
+    border-radius: inherit;
+    background: linear-gradient(90deg, var(--indigo), var(--cyan));
+    transition: width .35s linear;
+  }
+  .city-btn.active .city-bar i { background: linear-gradient(90deg, var(--gold), var(--pink)); }
+  .city-btn.done .city-bar i { background: linear-gradient(90deg, var(--cyan), var(--green)); }
+
+  .hero-actions {
+    margin-top: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+  }
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    height: 42px;
+    padding: 0 14px;
+    border-radius: 12px;
+    border: 1px solid rgba(170, 185, 255, .16);
+    background: rgba(255, 255, 255, .055);
+    color: var(--text);
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    text-decoration: none;
+    white-space: nowrap;
+    transition: transform .16s ease, background .16s ease, border-color .16s ease, box-shadow .16s ease;
+  }
+  .btn:hover { background: rgba(255, 255, 255, .09); border-color: rgba(190, 205, 255, .3); transform: translateY(-1px); }
+  .btn:active { transform: translateY(0); }
+  .btn-primary {
+    height: 46px;
+    border: none;
+    background: linear-gradient(135deg, #ffe08a 0%, #ffb64d 56%, #ff8a4c 100%);
+    color: #211204;
+    font-size: 14px;
+    font-weight: 800;
+    box-shadow: 0 10px 30px rgba(255, 165, 70, .24), inset 0 1px 0 rgba(255, 255, 255, .62);
+  }
+  .btn-primary:hover {
+    background: linear-gradient(135deg, #ffeaab 0%, #ffc366 56%, #ff9961 100%);
+    box-shadow: 0 12px 34px rgba(255, 165, 70, .34), inset 0 1px 0 rgba(255, 255, 255, .7);
+  }
+  .btn-primary .ico { width: 17px; height: 17px; }
+  .btn-row { display: grid; grid-template-columns: 1fr 1fr; gap: 7px; }
+  .mini-actions {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    padding-top: 1px;
+    color: var(--muted);
+    font-size: 11.5px;
+  }
+  .mini-sep { color: var(--dim); }
+  .text-btn {
+    appearance: none;
+    border: none;
+    background: none;
+    padding: 4px 2px;
+    color: var(--muted);
+    font-size: 11.5px;
+    font-weight: 600;
+    cursor: pointer;
+    text-decoration: underline;
+    text-decoration-color: rgba(154, 166, 201, .34);
+    text-underline-offset: 3px;
+    transition: color .15s;
+  }
+  .text-btn:hover { color: #fff; }
+  .text-btn.is-running { color: var(--gold); text-decoration-color: rgba(255, 209, 102, .55); }
+
+  /* ───────── News grid ───────── */
+  .news-wrap {
+    min-width: 0;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 9px;
+  }
+  .news-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+    align-content: center;
+  }
+  .news-card {
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    border-radius: var(--radius-lg);
+    border: 1px solid rgba(160, 176, 255, .15);
+    background: rgba(10, 14, 32, .88);
+    box-shadow: 0 16px 44px rgba(0, 0, 0, .4), inset 0 1px 0 rgba(255, 255, 255, .05);
+    transition: border-color .2s ease, box-shadow .2s ease;
+  }
+  .news-card:hover { border-color: rgba(170, 190, 255, .28); box-shadow: 0 20px 60px rgba(0, 0, 0, .55); }
+  .news-card.is-audible {
+    border-color: rgba(255, 209, 102, .5);
+    box-shadow: 0 0 0 1px rgba(255, 209, 102, .16), 0 18px 54px rgba(0, 0, 0, .52);
+  }
+  .video-shell {
+    position: relative;
+    aspect-ratio: 16 / 9;
+    background: #000;
+    overflow: hidden;
+  }
+  .player-mount, .player-mount > div, .player-mount iframe, .yt-frame {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    border: 0;
+    display: block;
+  }
+  .video-open {
+    position: absolute;
+    inset: 0;
+    z-index: 3;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-decoration: none;
+    background: linear-gradient(180deg, rgba(4, 6, 15, .24) 0%, rgba(4, 6, 15, 0) 26%, rgba(4, 6, 15, 0) 72%, rgba(4, 6, 15, .32) 100%);
+  }
+  .open-hint {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 9px 14px;
+    border-radius: 999px;
+    border: 1px solid rgba(255, 255, 255, .2);
+    background: rgba(8, 11, 26, .84);
+    color: #fff;
+    font-size: 12px;
+    font-weight: 700;
+    -webkit-backdrop-filter: blur(10px);
+    backdrop-filter: blur(10px);
+    opacity: 0;
+    transform: translateY(6px);
+    transition: opacity .18s ease, transform .18s ease;
+  }
+  .video-open:hover .open-hint, .video-open:focus-visible .open-hint { opacity: 1; transform: translateY(0); }
+  .card-top {
+    position: absolute;
+    z-index: 4;
+    top: 0; left: 0; right: 0;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 12px;
+    background: linear-gradient(180deg, rgba(4, 6, 15, .74), transparent);
+    pointer-events: none;
+  }
+  .live-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    flex: none;
+    padding: 4px 7px;
+    border-radius: 6px;
+    background: rgba(239, 68, 68, .93);
+    color: #fff;
+    font-family: var(--font-num);
+    font-size: 9.5px;
+    font-weight: 800;
+    letter-spacing: .08em;
+    box-shadow: 0 4px 14px rgba(239, 68, 68, .34);
+  }
+  .live-chip i { width: 5px; height: 5px; border-radius: 50%; background: #fff; animation: pulseDot 1.25s ease-in-out infinite; }
+  .card-channel {
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    font-size: 13.5px;
+    font-weight: 800;
+    color: #fff;
+    text-shadow: 0 2px 12px rgba(0, 0, 0, .85);
+  }
+  .card-tag {
+    flex: none;
+    color: rgba(230, 235, 255, .72);
+    font-size: 10.5px;
+    text-shadow: 0 2px 9px rgba(0, 0, 0, .95);
+    white-space: nowrap;
+  }
+  .card-error {
+    position: absolute;
+    inset: 0;
+    z-index: 5;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    padding: 20px;
+    text-align: center;
+    background: rgba(4, 7, 18, .93);
+    color: #fff;
+  }
+  .card-error strong { font-size: 14px; }
+  .card-error span { max-width: 280px; color: var(--muted); font-size: 12px; line-height: 1.45; }
+  .card-bar {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    min-height: 44px;
+    padding: 8px 9px;
+    border-top: 1px solid rgba(160, 176, 255, .085);
+    background: rgba(8, 12, 28, .94);
+  }
+  .card-btn {
+    appearance: none;
+    flex: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    height: 28px;
+    padding: 0 9px;
+    border-radius: 8px;
+    border: 1px solid rgba(255, 255, 255, .085);
+    background: rgba(255, 255, 255, .045);
+    color: #dfe6ff;
+    font-size: 11.5px;
+    font-weight: 650;
+    cursor: pointer;
+    text-decoration: none;
+    white-space: nowrap;
+    transition: background .15s ease, border-color .15s ease, color .15s ease;
+  }
+  .card-btn:hover { background: rgba(255, 255, 255, .1); border-color: rgba(255, 255, 255, .2); color: #fff; }
+  .card-btn .ico { width: 13px; height: 13px; }
+  .sound-btn[aria-pressed="true"] {
+    color: #ffe4a4;
+    border-color: rgba(255, 209, 102, .38);
+    background: rgba(255, 209, 102, .12);
+  }
+  .focus-btn.is-active {
+    color: #a5f3fc;
+    border-color: rgba(103, 232, 249, .32);
+    background: rgba(103, 232, 249, .1);
+  }
+  .yt-mini { margin-left: auto; color: var(--muted); background: transparent; border-color: transparent; }
+  .yt-mini:hover { background: rgba(255, 255, 255, .07); }
+
+  .fallback-note {
+    margin: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    color: var(--dim);
+    font-size: 10.5px;
+    line-height: 1.45;
+    text-align: center;
+  }
+  .fallback-note .ico { width: 13px; height: 13px; }
+
+  .footer {
+    flex: none;
+    padding: 0 4px;
+    color: var(--dim);
+    font-size: 10.5px;
+    line-height: 1.45;
+    text-align: center;
+  }
+  .footer strong { color: var(--muted); font-weight: 600; }
+
+  /* ───────── Focus mode ───────── */
+  .focus-backdrop { display: none; }
+  body.focus-mode { overflow: hidden; }
+  body.focus-mode .news-grid {
+    position: fixed;
+    inset: 0;
+    z-index: 65;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    background:
+      radial-gradient(ellipse 70% 60% at 50% 45%, rgba(38, 34, 86, .32), transparent 70%),
+      rgba(3, 5, 13, .97);
+    -webkit-backdrop-filter: blur(18px);
+    backdrop-filter: blur(18px);
+  }
+  body.focus-mode .news-card { display: none; }
+  body.focus-mode .news-card.is-focused {
+    display: flex;
+    width: min(1120px, calc(100vw - 40px));
+    max-height: calc(100vh - 40px);
+    border-color: rgba(255, 209, 102, .36);
+    box-shadow: 0 30px 90px rgba(0, 0, 0, .86);
+  }
+  body.focus-mode .news-card.is-focused .video-shell { flex: 0 1 auto; }
+  body.focus-mode .news-card.is-focused .card-bar { min-height: 48px; padding: 9px 12px; }
+
+  /* ───────── Celebration overlay ───────── */
+  #fireworks {
+    position: fixed;
+    inset: 0;
+    z-index: 95;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity .35s ease;
+  }
+  #fireworks.active { opacity: 1; }
+  .celebration-backdrop {
+    position: fixed;
+    inset: 0;
+    z-index: 94;
+    background: radial-gradient(ellipse at 50% 44%, rgba(5, 7, 22, .58) 0%, rgba(4, 6, 18, .82) 48%, rgba(3, 5, 13, .95) 100%);
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transition: opacity .45s ease, visibility .45s ease;
+  }
+  body.celebrating { overflow: hidden; }
+  body.celebrating .celebration-backdrop { opacity: 1; visibility: visible; }
+  .celebration {
+    position: fixed;
+    inset: 0;
+    z-index: 96;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 24px;
+    text-align: center;
+    background: transparent;
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transition: opacity .45s ease, visibility .45s ease;
+  }
+  .celebration.show { opacity: 1; visibility: visible; pointer-events: auto; }
+  .celebration-inner { max-width: 1100px; display: flex; flex-direction: column; align-items: center; }
+  .celebration .kicker {
+    margin: 0 0 10px;
+    color: var(--gold);
+    font-family: var(--font-num);
+    font-size: clamp(11px, 1.3vw, 15px);
+    font-weight: 800;
+    letter-spacing: .36em;
+  }
+  .celebration h2 {
+    margin: 0;
+    font-family: var(--font-num);
+    font-weight: 900;
+    line-height: .92;
+    letter-spacing: -.055em;
+    filter: drop-shadow(0 0 55px rgba(255, 190, 90, .28));
+  }
+  .celebration h2 span {
+    display: block;
+    font-size: clamp(30px, 5.6vw, 82px);
+    letter-spacing: -.035em;
+    background: linear-gradient(180deg, #ffffff 16%, #fff0c8 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+  .celebration h2 strong {
+    display: block;
+    margin-top: 2px;
+    font-size: clamp(72px, 16vw, 220px);
+    font-weight: 900;
+    letter-spacing: -.075em;
+    background: linear-gradient(180deg, #ffffff 4%, #ffe7a3 48%, #ffad49 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+  .celebration-sub {
+    margin: 30px 0 26px;
+    color: #f3f6ff;
+    font-size: clamp(14px, 1.8vw, 20px);
+    font-weight: 600;
+    text-shadow: 0 2px 18px rgba(0, 0, 0, .8);
+  }
+  .celebration-btn { min-width: 154px; height: 44px; }
+  .celebration-close {
+    margin-top: 10px;
+    font-size: 11px;
+    color: rgba(230, 236, 255, .6);
+  }
+
+  /* ───────── Settings modal ───────── */
+  .modal-backdrop {
+    position: fixed;
+    inset: 0;
+    z-index: 110;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 18px;
+    background: rgba(2, 4, 10, .72);
+    -webkit-backdrop-filter: blur(8px);
+    backdrop-filter: blur(8px);
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity .2s ease, visibility .2s ease;
+  }
+  .modal-backdrop.open { opacity: 1; visibility: visible; }
+  .modal {
+    width: min(720px, 100%);
+    max-height: min(86vh, 840px);
+    overflow: auto;
+    padding: 22px;
+    border-radius: 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 13px;
+    background: linear-gradient(160deg, rgba(18, 24, 54, .985), rgba(8, 11, 26, .985));
+  }
+  .modal-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; }
+  .modal-head h2 { margin: 0; font-size: 19px; letter-spacing: -.02em; }
+  .modal-desc { margin: 6px 0 0; color: var(--muted); font-size: 12.5px; line-height: 1.55; }
+  .modal-desc strong { color: #e8edff; font-weight: 700; }
+  .icon-btn {
+    appearance: none;
+    width: 34px; height: 34px;
+    flex: none;
+    display: grid;
+    place-items: center;
+    border-radius: 10px;
+    border: 1px solid rgba(255, 255, 255, .08);
+    background: rgba(255, 255, 255, .05);
+    color: var(--muted);
+    cursor: pointer;
+    transition: background .15s, color .15s;
+  }
+  .icon-btn:hover { background: rgba(255, 255, 255, .1); color: #fff; }
+  .channel-editors { display: flex; flex-direction: column; gap: 9px; }
+  .channel-editor {
+    display: grid;
+    grid-template-columns: 32px minmax(0, 1fr);
+    gap: 10px;
+    padding: 11px;
+    border-radius: 15px;
+    border: 1px solid rgba(160, 176, 255, .1);
+    background: rgba(255, 255, 255, .032);
+  }
+  .slot-num {
+    width: 30px; height: 30px;
+    display: grid;
+    place-items: center;
+    border-radius: 10px;
+    border: 1px solid rgba(255, 209, 102, .22);
+    background: rgba(255, 209, 102, .11);
+    color: var(--gold);
+    font-family: var(--font-num);
+    font-size: 11.5px;
+    font-weight: 800;
+  }
+  .editor-body { min-width: 0; display: flex; flex-direction: column; gap: 7px; }
+  .field-grid { display: grid; grid-template-columns: 155px minmax(0, 1fr); gap: 8px; }
+  .field { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+  .field label { color: var(--muted); font-size: 10.5px; font-weight: 600; }
+  .field input {
+    width: 100%;
+    height: 37px;
+    padding: 0 10px;
+    border-radius: 10px;
+    border: 1px solid rgba(255, 255, 255, .1);
+    background: rgba(3, 6, 16, .55);
+    color: #fff;
+    font-size: 12.5px;
+    outline: none;
+    transition: border-color .15s, box-shadow .15s;
+  }
+  .field input::placeholder { color: #5d688e; }
+  .field input:focus { border-color: rgba(255, 209, 102, .58); box-shadow: 0 0 0 3px rgba(255, 209, 102, .1); }
+  .field input.invalid { border-color: rgba(251, 113, 133, .75); box-shadow: 0 0 0 3px rgba(251, 113, 133, .1); }
+  .editor-foot { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+  .live-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    color: #a5b4fc;
+    font-size: 11px;
+    font-weight: 600;
+    text-decoration: none;
+  }
+  .live-link:hover { color: #fff; }
+  .live-link .ico { width: 12px; height: 12px; }
+  .field-error { min-height: 14px; color: #fca5a5; font-size: 11px; line-height: 1.3; }
+  .alt-links { color: var(--dim); font-size: 11px; line-height: 1.65; }
+  .alt-links a { color: var(--muted); text-decoration: none; margin-right: 7px; border-bottom: 1px dotted rgba(154, 166, 201, .35); }
+  .alt-links a:hover { color: #fff; }
+  .modal-actions { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+  .modal-actions .right { display: flex; gap: 7px; margin-left: auto; }
+  .modal .btn { height: 38px; font-size: 12.5px; }
+  .modal .btn-primary { height: 38px; font-size: 12.5px; }
+
+  /* ───────── Toast ───────── */
+  .toast {
+    position: fixed;
+    left: 50%;
+    bottom: 24px;
+    z-index: 130;
+    max-width: calc(100vw - 32px);
+    padding: 11px 16px;
+    border-radius: 999px;
+    border: 1px solid rgba(255, 255, 255, .16);
+    background: rgba(10, 14, 32, .96);
+    box-shadow: 0 16px 42px rgba(0, 0, 0, .5);
+    color: #fff;
+    font-size: 12.5px;
+    font-weight: 600;
+    text-align: center;
+    opacity: 0;
+    pointer-events: none;
+    transform: translate(-50%, 14px);
+    transition: opacity .22s ease, transform .22s ease;
+  }
+  .toast.show { opacity: 1; transform: translate(-50%, 0); }
+
+  @keyframes pulseDot {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50% { opacity: .45; transform: scale(.82); }
+  }
+  @keyframes finalPulse {
+    from { box-shadow: inset 0 1px 0 rgba(255, 255, 255, .075), 0 0 0 rgba(255, 180, 80, 0); }
+    to { box-shadow: inset 0 1px 0 rgba(255, 255, 255, .1), 0 0 28px rgba(255, 180, 80, .36); }
+  }
+
+  /* ───────── Responsive ───────── */
+  @media (max-width: 1100px) and (min-width: 981px) {
+    .main { grid-template-columns: 312px minmax(0, 1fr); }
+    .card-bar { gap: 4px; padding: 7px 7px; }
+    .card-btn { padding: 0 7px; font-size: 11px; }
+  }
+
+  @media (max-width: 980px) {
+    .app { max-width: 720px; padding: 12px 12px 16px; gap: 10px; }
+    .topbar { height: 44px; padding: 0 2px; }
+    .brand { gap: 9px; }
+    .brand-mark { width: 34px; height: 34px; border-radius: 11px; }
+    .brand-title { font-size: 14.5px; }
+    .brand-sub { font-size: 9.5px; }
+    .kst-clock { display: none; }
+    .status-pill { padding: 5px 9px; font-size: 9.5px; }
+    .main { display: flex; flex-direction: column; gap: 10px; }
+    .hero { border-radius: 22px; padding: 16px 14px 14px; gap: 10px; }
+    .hero::after { font-size: 88px; bottom: -20px; }
+    .hero h1 { font-size: 18px; }
+    .countdown { gap: 4px; }
+    .cd-cell { padding: 9px 2px 7px; border-radius: 12px; }
+    .cd-val { font-size: clamp(30px, 9.4vw, 42px); }
+    .cd-label { font-size: 9px; }
+    .city-list {
+      flex-direction: row;
+      gap: 7px;
+      overflow-x: auto;
+      margin: 0 -2px;
+      padding: 0 2px 3px;
+      scrollbar-width: none;
+      -webkit-overflow-scrolling: touch;
+    }
+    .city-list::-webkit-scrollbar { display: none; }
+    .city-btn { flex: 0 0 134px; min-width: 134px; }
+    .hero-actions { margin-top: 2px; }
+    .news-wrap { justify-content: flex-start; }
+    .news-grid { grid-template-columns: 1fr; gap: 10px; }
+    .fallback-note { font-size: 10px; padding: 2px 4px; }
+    .footer { font-size: 10px; }
+    body.focus-mode .news-grid { padding: 12px; }
+    body.focus-mode .news-card.is-focused { width: calc(100vw - 24px); max-height: calc(100vh - 24px); }
+    .modal-backdrop { align-items: flex-end; padding: 0; }
+    .modal { width: 100%; max-height: 90dvh; border-radius: 24px 24px 0 0; padding: 18px 14px 20px; }
+    .field-grid { grid-template-columns: 1fr; }
+  }
+
+  @media (max-width: 430px) {
+    .brand-title { font-size: 13.5px; }
+    .brand-sub { font-size: 9px; }
+    .status-pill { letter-spacing: .06em; }
+    .card-bar { padding: 7px 7px; gap: 4px; }
+    .card-btn { padding: 0 7px; font-size: 10.5px; height: 27px; gap: 4px; }
+    .card-btn .ico { width: 12px; height: 12px; }
+    .card-top { padding: 8px 9px; gap: 6px; }
+    .card-channel { font-size: 12.5px; }
+    .card-tag { font-size: 9.5px; }
+  }
+
+  @media (max-height: 760px) and (min-width: 981px) {
+    .app { padding-top: 10px; padding-bottom: 8px; gap: 8px; }
+    .topbar { height: 40px; }
+    .hero { padding: 14px 14px 12px; gap: 8px; }
+    .city-btn { padding: 5px 9px 5px; }
+    .cd-val { font-size: clamp(28px, 2.6vw, 38px); }
+    .btn { height: 38px; }
+    .btn-primary { height: 42px; }
+    .footer { display: none; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation-duration: .001ms !important; animation-iteration-count: 1 !important; scroll-behavior: auto !important; }
+    .btn, .news-card, .city-btn, .open-hint, .celebration, .modal-backdrop, .focus-backdrop { transition-duration: .001ms !important; }
+  }
+</style>
+</head>
+<body>
+<svg xmlns="http://www.w3.org/2000/svg" style="display:none" aria-hidden="true">
+  <symbol id="i-spark" viewBox="0 0 24 24"><path d="M12 2.6l1.85 5.05L18.9 9.5l-5.05 1.85L12 16.4l-1.85-5.05L5.1 9.5l5.05-1.85L12 2.6z" fill="currentColor"/><path d="M19 14.8l.85 2.35L22.2 18l-2.35.85L19 21.2l-.85-2.35L15.8 18l2.35-.85L19 14.8z" fill="currentColor"/></symbol>
+  <symbol id="i-fire" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9L12 3z"/><path d="M19 15.5l.8 2.2 2.2.8-2.2.8-.8 2.2-.8-2.2-2.2-.8 2.2-.8.8-2.2z"/><path d="M5 15.5l.6 1.6 1.6.6-1.6.6-.6 1.6-.6-1.6L2.8 18l1.6-.6.6-1.6z"/></symbol>
+  <symbol id="i-share" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="2.6"/><circle cx="6" cy="12" r="2.6"/><circle cx="18" cy="19" r="2.6"/><path d="M8.3 10.8l7.4-4.5M8.3 13.2l7.4 4.5"/></symbol>
+  <symbol id="i-layers" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h10M18 7h2M4 12h2M10 12h10M4 17h8M16 17h4"/><circle cx="16" cy="7" r="2"/><circle cx="8" cy="12" r="2"/><circle cx="14" cy="17" r="2"/></symbol>
+  <symbol id="i-volume-on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9.5h3l4-3.5v12l-4-3.5H4z"/><path d="M15 9a4.2 4.2 0 010 6M17.8 6.5a8 8 0 010 11"/></symbol>
+  <symbol id="i-volume-off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9.5h3l4-3.5v12l-4-3.5H4z"/><path d="M15.5 9.5l5 5M20.5 9.5l-5 5"/></symbol>
+  <symbol id="i-expand" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4H4v5M15 4h5v5M9 20H4v-5M15 20h5v-5"/></symbol>
+  <symbol id="i-collapse" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9h5V4M20 9h-5V4M4 15h5v5M20 15h-5v5"/></symbol>
+  <symbol id="i-external" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M13 5h6v6M19 5l-8.5 8.5"/><path d="M18 14v4a1 1 0 01-1 1H6a1 1 0 01-1-1V7a1 1 0 011-1h4"/></symbol>
+  <symbol id="i-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></symbol>
+  <symbol id="i-info" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 10.5v6M12 7.3h.01"/></symbol>
+  <symbol id="i-globe" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3.5 12h17M12 3c2.4 2.4 3.5 5.5 3.5 9s-1.1 6.6-3.5 9c-2.4-2.4-3.5-5.5-3.5-9S9.6 5.4 12 3z"/></symbol>
+</svg>
+
+<div class="bg-glow g1" aria-hidden="true"></div>
+<div class="bg-glow g2" aria-hidden="true"></div>
+
+<div class="app" id="app">
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-mark" aria-hidden="true"><svg class="ico"><use href="#i-fire"/></svg></div>
+      <div class="brand-copy">
+        <div class="brand-title"><strong>2027</strong> <span>NEW YEAR LIVE</span></div>
+        <div class="brand-sub">새해 카운트다운 × 뉴스 라이브 4</div>
+      </div>
+    </div>
+    <div class="top-meta">
+      <span class="status-pill"><i></i>4 CHANNELS LIVE</span>
+      <span class="kst-clock" id="topClock">KST --:--:--</span>
+    </div>
+  </header>
+
+  <main class="main">
+    <section class="hero glass" aria-labelledby="heroTitle">
+      <div class="hero-head">
+        <div class="eyebrow"><svg class="ico"><use href="#i-spark"/></svg>2027 NEW YEAR COUNTDOWN</div>
+        <h1 id="heroTitle">새해까지 남은 시간</h1>
+        <div class="selected-city-line">
+          <span class="selected-city" id="activeCityLabel">서울 · KST (UTC+9)</span>
+          <span class="selected-date" id="targetTimeLabel">2027.01.01 00:00 KST</span>
+        </div>
+      </div>
+
+      <div class="countdown" id="countdown" role="timer" aria-label="2027년 새해까지 남은 시간">
+        <div class="cd-cell days"><span class="cd-val" id="cdDays">00</span><span class="cd-label">일</span></div>
+        <div class="cd-cell"><span class="cd-val" id="cdHours">00</span><span class="cd-label">시간</span></div>
+        <div class="cd-cell"><span class="cd-val" id="cdMins">00</span><span class="cd-label">분</span></div>
+        <div class="cd-cell sec"><span class="cd-val"><span id="cdSecs">00</span><span class="cd-tenths" id="cdTenths">.0</span></span><span class="cd-label">초</span></div>
+      </div>
+
+      <div class="test-note" id="testNote" hidden>10초 테스트 진행 중 — 끝나면 축하 화면이 떠요</div>
+
+      <div class="city-list" id="cityList" role="tablist" aria-label="세계 타임존 선택"></div>
+
+      <div class="hero-actions">
+        <button class="btn btn-primary" id="fireworksBtn" type="button">
+          <svg class="ico"><use href="#i-fire"/></svg><span>폭죽 쏘기</span>
+        </button>
+        <div class="btn-row">
+          <button class="btn" id="shareBtn" type="button">
+            <svg class="ico"><use href="#i-share"/></svg><span>친구에게 공유</span>
+          </button>
+          <button class="btn" id="settingsBtn" type="button">
+            <svg class="ico"><use href="#i-layers"/></svg><span>채널 설정</span>
+          </button>
+        </div>
+        <div class="mini-actions">
+          <button class="text-btn" id="testBtn" type="button">10초 테스트</button>
+          <span class="mini-sep" aria-hidden="true">·</span>
+          <button class="text-btn" id="previewBtn" type="button">축하 화면 미리보기</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="news-wrap" aria-label="뉴스 라이브 4분할">
+      <div class="news-grid" id="newsGrid"></div>
+      <p class="fallback-note">
+        <svg class="ico" aria-hidden="true"><use href="#i-info"/></svg>
+        <span>영상이 멈춰 있으면 소리 켜기를 누르거나 YouTube에서 보기로 열어 주세요. 자동재생·임베드는 브라우저와 방송사 정책에 따라 달라질 수 있어요.</span>
+      </p>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <strong>2027.01.01 00:00 KST(UTC+9)</strong> 기준 · 기기 시간대와 무관하게 UTC 기준으로 계산 · 라이브 ID는 방송사 사정에 따라 바뀔 수 있어 <strong>채널 설정</strong>에서 교체할 수 있어요.
+  </footer>
+</div>
+
+<div class="focus-backdrop" id="focusBackdrop" aria-hidden="true"></div>
+<div class="celebration-backdrop" id="celebrationBackdrop" aria-hidden="true"></div>
+<canvas id="fireworks" aria-hidden="true"></canvas>
+
+<div class="celebration" id="celebration" role="dialog" aria-modal="true" aria-labelledby="celebrationTitle" aria-hidden="true">
+  <div class="celebration-inner">
+    <p class="kicker">2027 · NEW YEAR</p>
+    <h2 id="celebrationTitle"><span>HAPPY NEW YEAR</span><strong>2027</strong></h2>
+    <p class="celebration-sub">새해 복 많이 받아! 2027도 재밌게 가자</p>
+    <button class="btn btn-primary celebration-btn" id="closeCelebration" type="button">계속 보기</button>
+    <button class="text-btn celebration-close" id="closeCelebrationX" type="button">닫기 (ESC)</button>
+  </div>
+</div>
+
+<div class="modal-backdrop" id="settingsModal" aria-hidden="true">
+  <div class="modal glass" role="dialog" aria-modal="true" aria-labelledby="settingsTitle">
+    <div class="modal-head">
+      <div>
+        <h2 id="settingsTitle">채널 설정</h2>
+        <p class="modal-desc">방송사 라이브 주소가 바뀌었을 때 여기에 새 영상 URL을 붙여넣으세요. <strong>YouTube watch 주소·youtu.be 단축 주소·11자리 영상 ID</strong>를 모두 받아요. 바꾼 설정은 이 브라우저에 저장됩니다.</p>
+      </div>
+      <button class="icon-btn" id="closeSettings" type="button" aria-label="채널 설정 닫기"><svg class="ico"><use href="#i-close"/></svg></button>
+    </div>
+
+    <div class="channel-editors" id="channelEditors"></div>
+
+    <div class="alt-links">
+      공식 라이브 페이지 바로가기:
+      <a href="https://www.youtube.com/channel/UChlgI3UHCOnwUGzWzbJ3H5w/live" target="_blank" rel="noopener">YTN</a>
+      <a href="https://www.youtube.com/channel/UCTHCOPwqNfZ0uiKOvFyhGwg/live" target="_blank" rel="noopener">연합뉴스TV</a>
+      <a href="https://www.youtube.com/channel/UCcQTRi69dsVYHN3exePtZ1A/live" target="_blank" rel="noopener">KBS News</a>
+      <a href="https://www.youtube.com/channel/UCF4Wxdo3inmxP-Y59wXDsFw/live" target="_blank" rel="noopener">MBCNEWS</a>
+      <a href="https://www.youtube.com/channel/UCkinYTS9IHqOEwR1Sze2JTw/live" target="_blank" rel="noopener">SBS 뉴스</a>
+      <a href="https://www.youtube.com/channel/UCsU-I-vHLiaMfV_ceaYz5rQ/live" target="_blank" rel="noopener">JTBC News</a>
+    </div>
+
+    <div class="modal-actions">
+      <button class="btn" id="resetDefaults" type="button">기본값 불러오기</button>
+      <div class="right">
+        <button class="btn" id="cancelSettings" type="button">취소</button>
+        <button class="btn btn-primary" id="saveSettings" type="button">저장하고 적용</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(() => {
+  'use strict';
+
+  /* ─────────────── Data ─────────────── */
+  const DEFAULT_CHANNELS = [
+    { name: 'YTN', tag: '24시간 보도전문', videoId: 'N6zDsYYVSXA', channelId: 'UChlgI3UHCOnwUGzWzbJ3H5w' },
+    { name: '연합뉴스TV', tag: '24시간 종합뉴스', videoId: '6DysSW6OeRM', channelId: 'UCTHCOPwqNfZ0uiKOvFyhGwg' },
+    { name: 'KBS News', tag: '지상파 공영뉴스', videoId: 'zYWue9Q1HDc', channelId: 'UCcQTRi69dsVYHN3exePtZ1A' },
+    { name: 'MBCNEWS', tag: '지상파 뉴스', videoId: 'WxDgaaCroc4', channelId: 'UCF4Wxdo3inmxP-Y59wXDsFw' }
+  ];
+
+  const KNOWN_CHANNELS = {
+    'ytn': { tag: '24시간 보도전문', channelId: 'UChlgI3UHCOnwUGzWzbJ3H5w' },
+    '연합뉴스tv': { tag: '24시간 종합뉴스', channelId: 'UCTHCOPwqNfZ0uiKOvFyhGwg' },
+    'kbs news': { tag: '지상파 공영뉴스', channelId: 'UCcQTRi69dsVYHN3exePtZ1A' },
+    'mbcnews': { tag: '지상파 뉴스', channelId: 'UCF4Wxdo3inmxP-Y59wXDsFw' },
+    'sbs 뉴스': { tag: '지상파 뉴스', channelId: 'UCkinYTS9IHqOEwR1Sze2JTw' },
+    'jtbc news': { tag: '종편 뉴스', channelId: 'UCsU-I-vHLiaMfV_ceaYz5rQ' },
+    '채널a 뉴스': { tag: '종편 뉴스', channelId: 'UCfq4V1DAuaojnr2ryvWNysw' },
+    'tv chosun news': { tag: '종편 뉴스', channelId: 'UCWlV3Lz_55UaX4JsMj-z__Q' },
+    'mbn news': { tag: '종편 뉴스', channelId: 'UCG9aFJTZ-lMCHAiO1KJsirg' }
+  };
+
+  const CITIES = [
+    { id: 'seoul', name: '서울', code: 'KST', offset: 9, label: 'UTC+9' },
+    { id: 'tokyo', name: '도쿄', code: 'JST', offset: 9, label: 'UTC+9' },
+    { id: 'sydney', name: '시드니', code: 'AEDT', offset: 11, label: 'UTC+11' },
+    { id: 'london', name: '런던', code: 'GMT', offset: 0, label: 'UTC+0' },
+    { id: 'newyork', name: '뉴욕', code: 'EST', offset: -5, label: 'UTC-5' }
+  ];
+  const NEW_YEAR_UTC_MS = Date.UTC(2027, 0, 1, 0, 0, 0);
+  CITIES.forEach(c => { c.targetMs = NEW_YEAR_UTC_MS - c.offset * 3600 * 1000; });
+
+  const STORAGE_KEY = 'ny2027_channels_v1';
+  const ID_RE = /^[A-Za-z0-9_-]{11}$/;
+
+  /* ─────────────── DOM refs ─────────────── */
+  const $ = (id) => document.getElementById(id);
+  const newsGrid = $('newsGrid');
+  const cityList = $('cityList');
+  const countdownEl = $('countdown');
+  const cdDays = $('cdDays'), cdHours = $('cdHours'), cdMins = $('cdMins');
+  const cdSecs = $('cdSecs'), cdTenths = $('cdTenths');
+  const activeCityLabel = $('activeCityLabel'), targetTimeLabel = $('targetTimeLabel');
+  const testNote = $('testNote'), testBtn = $('testBtn');
+  const topClock = $('topClock');
+  const toastEl = $('toast');
+  const settingsModal = $('settingsModal');
+  const channelEditors = $('channelEditors');
+  const celebration = $('celebration');
+  const fireworksCanvas = $('fireworks');
+  const focusBackdrop = $('focusBackdrop');
+
+  /* ─────────────── State ─────────────── */
+  let channelState = loadChannels();
+  let cards = [];
+  let players = [null, null, null, null];
+  let audibleIndex = -1;
+  let focusedIndex = null;
+  let ytApiReady = false;
+  let ytApiFailed = false;
+  let activeCityId = 'seoul';
+  let testEnd = null;
+  let celebrationMode = null; // 'real' | 'test' | 'preview' | null
+  let lastRemain = {};
+  let lastClockText = '';
+  let toastTimer = 0;
+  let celebrationFocusTimer = 0;
+  let cityRefs = {};
+  let settingsOpen = false;
+
+  /* ─────────────── Utilities ─────────────── */
+  const pad2 = (n) => String(n).padStart(2, '0');
+  const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const normName = (s) => String(s || '').trim().toLowerCase().replace(/\s+/g, ' ');
+
+  function getCity(id) {
+    return CITIES.find(c => c.id === id) || CITIES[0];
+  }
+
+  function formatTargetDate(city) {
+    return '2027.01.01 00:00 ' + city.code;
+  }
+
+  function parseYouTubeInput(raw) {
+    let v = String(raw == null ? '' : raw).trim();
+    if (!v) return null;
+    if (ID_RE.test(v)) return v;
+    v = v.replace(/^[<('"]+|[>')"']+$/g, '').trim();
+    if (ID_RE.test(v)) return v;
+    try {
+      const u = new URL(v);
+      const host = u.hostname.replace(/^www\.|^m\./i, '').toLowerCase();
+      const parts = u.pathname.split('/').filter(Boolean);
+      let id = null;
+      if (host === 'youtu.be') {
+        id = parts[0] || null;
+      } else if (host === 'youtube.com' || host === 'music.youtube.com' || host.endsWith('.youtube.com')) {
+        if (parts[0] === 'watch') id = u.searchParams.get('v');
+        else if (parts[0] === 'live' || parts[0] === 'embed' || parts[0] === 'shorts') id = parts[1] || null;
+      }
+      if (id) {
+        id = id.split('&')[0].split('?')[0];
+        if (ID_RE.test(id)) return id;
+      }
+    } catch (e) { /* not a URL */ }
+    return null;
+  }
+
+  function safeStorageGet() {
+    try { return window.localStorage.getItem(STORAGE_KEY); } catch (e) { return null; }
+  }
+  function safeStorageSet(v) {
+    try { window.localStorage.setItem(STORAGE_KEY, v); } catch (e) { /* private mode / file:// */ }
+  }
+
+  function loadChannels() {
+    const raw = safeStorageGet();
+    if (raw) {
+      try {
+        const arr = JSON.parse(raw);
+        if (Array.isArray(arr) && arr.length === 4 && arr.every(x => x && ID_RE.test(x.videoId || ''))) {
+          return arr.map((x, i) => ({
+            name: String(x.name || DEFAULT_CHANNELS[i].name).slice(0, 40) || DEFAULT_CHANNELS[i].name,
+            tag: String(x.tag || DEFAULT_CHANNELS[i].tag).slice(0, 30) || DEFAULT_CHANNELS[i].tag,
+            videoId: x.videoId,
+            channelId: (typeof x.channelId === 'string' && /^UC[\w-]{10,}$/.test(x.channelId)) ? x.channelId : (DEFAULT_CHANNELS[i].channelId || null)
+          }));
+        }
+      } catch (e) { /* ignore broken storage */ }
+    }
+    return DEFAULT_CHANNELS.map(x => ({ ...x }));
+  }
+
+  function getWatchUrl(i) {
+    return 'https://www.youtube.com/watch?v=' + encodeURIComponent(channelState[i].videoId);
+  }
+  function getLivePageUrl(i) {
+    const cid = channelState[i].channelId;
+    return cid ? 'https://www.youtube.com/channel/' + cid + '/live' : 'https://www.youtube.com/results?search_query=' + encodeURIComponent(channelState[i].name + ' 라이브');
+  }
+
+  /* ─────────────── Toast ─────────────── */
+  function showToast(text) {
+    toastEl.textContent = text;
+    toastEl.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = window.setTimeout(() => toastEl.classList.remove('show'), 2800);
+  }
+
+  /* ─────────────── News cards ─────────────── */
+  function buildNewsCards() {
+    newsGrid.innerHTML = '';
+    cards = [];
+    channelState.forEach((ch, i) => {
+      const card = document.createElement('article');
+      card.className = 'news-card';
+      card.dataset.index = String(i);
+      card.innerHTML = `
+        <div class="video-shell">
+          <div class="player-mount"></div>
+          <a class="video-open" data-role="open" href="${esc(getWatchUrl(i))}" target="_blank" rel="noopener" aria-label="${esc(ch.name)} 유튜브 라이브로 열기">
+            <span class="open-hint">YouTube에서 보기 <svg class="ico" aria-hidden="true"><use href="#i-external"/></svg></span>
+          </a>
+          <div class="card-top">
+            <span class="live-chip"><i></i>LIVE</span>
+            <span class="card-channel" data-role="name">${esc(ch.name)}</span>
+            <span class="card-tag" data-role="tag">${esc(ch.tag || '뉴스 라이브')}</span>
+          </div>
+          <div class="card-error" data-role="error" hidden>
+            <strong>영상을 불러오지 못했어요</strong>
+            <span>임베드가 막혔거나 라이브가 바뀌었어요. YouTube에서 바로 보거나 채널 설정에서 주소를 바꿔 보세요.</span>
+          </div>
+        </div>
+        <div class="card-bar">
+          <button class="card-btn sound-btn" type="button" data-role="sound" aria-pressed="false" title="이 채널만 소리를 켭니다">
+            <svg class="ico" aria-hidden="true"><use href="#i-volume-off"/></svg><span>소리 켜기</span>
+          </button>
+          <button class="card-btn focus-btn" type="button" data-role="focus" title="이 채널만 소리를 켜고 크게 봅니다">
+            <svg class="ico" aria-hidden="true"><use href="#i-expand"/></svg><span>크게 보기</span>
+          </button>
+          <a class="card-btn yt-mini" data-role="ytmini" href="${esc(getWatchUrl(i))}" target="_blank" rel="noopener" aria-label="${esc(ch.name)} YouTube에서 보기">
+            <span>YouTube</span><svg class="ico" aria-hidden="true"><use href="#i-external"/></svg>
+          </a>
+        </div>`;
+      newsGrid.appendChild(card);
+      cards[i] = card;
+
+      const soundBtn = card.querySelector('[data-role="sound"]');
+      const focusBtn = card.querySelector('[data-role="focus"]');
+      soundBtn.addEventListener('click', () => toggleSound(i));
+      focusBtn.addEventListener('click', () => toggleFocus(i));
+
+      mountIframe(i);
+    });
+  }
+
+  function mountIframe(i) {
+    const card = cards[i];
+    if (!card) return;
+    if (players[i]) {
+      try { players[i].destroy(); } catch (e) { /* noop */ }
+      players[i] = null;
+    }
+    const mount = card.querySelector('.player-mount');
+    mount.innerHTML = '';
+    if (ytApiFailed) {
+      createFallbackIframe(i);
+      return;
+    }
+    // The IFrame API replaces this holder div with its own iframe.
+    const holder = document.createElement('div');
+    holder.id = 'yt-player-' + i;
+    mount.appendChild(holder);
+    if (ytApiReady && window.YT && window.YT.Player) {
+      createApiPlayer(i);
+    }
+  }
+
+  function createApiPlayer(i) {
+    if (!window.YT || !window.YT.Player || players[i]) return;
+    const holder = document.getElementById('yt-player-' + i);
+    if (!holder) return;
+    const ch = channelState[i];
+    try {
+      players[i] = new window.YT.Player('yt-player-' + i, {
+        videoId: ch.videoId,
+        playerVars: {
+          autoplay: 1,
+          mute: 1,
+          playsinline: 1,
+          enablejsapi: 1,
+          rel: 0,
+          modestbranding: 1,
+          iv_load_policy: 3,
+          fs: 1
+        },
+        events: {
+          onReady: (e) => {
+            try {
+              e.target.mute();
+              if (typeof e.target.playVideo === 'function') e.target.playVideo();
+            } catch (err) { /* noop */ }
+          },
+          onStateChange: (e) => {
+            if (!cards[i]) return;
+            const playing = window.YT && window.YT.PlayerState && e.data === window.YT.PlayerState.PLAYING;
+            cards[i].classList.toggle('is-playing', !!playing);
+          },
+          onError: () => {
+            if (cards[i]) cards[i].classList.add('has-error');
+          }
+        }
+      });
+    } catch (err) {
+      ytApiFailed = true;
+      players[i] = null;
+      createFallbackIframe(i);
+    }
+  }
+
+  function createFallbackIframe(i) {
+    const card = cards[i];
+    if (!card) return;
+    const mount = card.querySelector('.player-mount');
+    mount.innerHTML = '';
+    const ch = channelState[i];
+    const frame = document.createElement('iframe');
+    frame.id = 'yt-frame-' + i;
+    frame.className = 'yt-frame';
+    frame.src = 'https://www.youtube.com/embed/' + encodeURIComponent(ch.videoId) +
+      '?autoplay=1&mute=1&playsinline=1&enablejsapi=1&rel=0&modestbranding=1&iv_load_policy=3&fs=1';
+    frame.title = ch.name + ' 유튜브 라이브';
+    frame.setAttribute('allow', 'autoplay; encrypted-media; picture-in-picture; fullscreen');
+    frame.setAttribute('allowfullscreen', '');
+    frame.setAttribute('referrerpolicy', 'strict-origin-when-cross-origin');
+    mount.appendChild(frame);
+  }
+
+  function createFallbackAll() {
+    for (let i = 0; i < 4; i++) {
+      if (!players[i] && cards[i] && !cards[i].querySelector('.player-mount iframe')) {
+        createFallbackIframe(i);
+      }
+    }
+  }
+
+  function callPlayer(i, func, args = []) {
+    const p = players[i];
+    let ok = false;
+    if (p && typeof p[func] === 'function') {
+      try { p[func](...args); ok = true; } catch (e) { ok = false; }
+    }
+    if (!ok) {
+      const frame = cards[i] && cards[i].querySelector('iframe');
+      if (frame && frame.contentWindow) {
+        try {
+          frame.contentWindow.postMessage(JSON.stringify({ event: 'command', func, args }), 'https://www.youtube.com');
+        } catch (e) { /* noop */ }
+      }
+    }
+  }
+
+  function updateSoundButton(i, on) {
+    const card = cards[i];
+    if (!card) return;
+    const btn = card.querySelector('[data-role="sound"]');
+    const use = btn.querySelector('use');
+    const label = btn.querySelector('span');
+    btn.setAttribute('aria-pressed', on ? 'true' : 'false');
+    if (use) use.setAttribute('href', on ? '#i-volume-on' : '#i-volume-off');
+    if (label) label.textContent = on ? '소리 끄기' : '소리 켜기';
+    card.classList.toggle('is-audible', !!on);
+  }
+
+  function setAudible(i, on) {
+    if (on) {
+      for (let j = 0; j < 4; j++) {
+        if (j !== i) {
+          callPlayer(j, 'mute');
+          updateSoundButton(j, false);
+        }
+      }
+      audibleIndex = i;
+      callPlayer(i, 'unMute');
+      callPlayer(i, 'setVolume', [100]);
+      callPlayer(i, 'playVideo');
+      updateSoundButton(i, true);
+    } else {
+      callPlayer(i, 'mute');
+      updateSoundButton(i, false);
+      if (audibleIndex === i) audibleIndex = -1;
+    }
+  }
+
+  function toggleSound(i) {
+    const isOn = audibleIndex === i && cards[i] && cards[i].classList.contains('is-audible');
+    setAudible(i, !isOn);
+  }
+
+  function updateFocusButtons() {
+    cards.forEach((card, i) => {
+      const btn = card.querySelector('[data-role="focus"]');
+      const use = btn.querySelector('use');
+      const label = btn.querySelector('span');
+      const isFocused = focusedIndex === i;
+      card.classList.toggle('is-focused', isFocused);
+      btn.classList.toggle('is-active', isFocused);
+      if (use) use.setAttribute('href', isFocused ? '#i-collapse' : '#i-expand');
+      if (label) label.textContent = isFocused ? '그리드로' : '크게 보기';
+    });
+  }
+
+  function toggleFocus(i) {
+    if (focusedIndex === i) {
+      exitFocus();
+      return;
+    }
+    focusedIndex = i;
+    document.body.classList.add('focus-mode');
+    updateFocusButtons();
+    if (audibleIndex !== i) setAudible(i, true);
+    showToast(channelState[i].name + ' 채널만 소리를 켜고 크게 봐요');
+  }
+
+  function exitFocus() {
+    if (focusedIndex === null) return;
+    focusedIndex = null;
+    document.body.classList.remove('focus-mode');
+    updateFocusButtons();
+  }
+
+  function refreshCardMeta(i) {
+    const card = cards[i];
+    const ch = channelState[i];
+    if (!card) return;
+    const watch = getWatchUrl(i);
+    card.querySelector('[data-role="name"]').textContent = ch.name;
+    card.querySelector('[data-role="tag"]').textContent = ch.tag || '뉴스 라이브';
+    const open = card.querySelector('[data-role="open"]');
+    open.href = watch;
+    open.setAttribute('aria-label', ch.name + ' 유튜브 라이브로 열기');
+    const mini = card.querySelector('[data-role="ytmini"]');
+    mini.href = watch;
+    mini.setAttribute('aria-label', ch.name + ' YouTube에서 보기');
+    const frame = card.querySelector('iframe');
+    if (frame) frame.title = ch.name + ' 유튜브 라이브';
+    card.querySelector('[data-role="error"]').hidden = true;
+    card.classList.remove('has-error', 'is-audible', 'is-playing');
+    updateSoundButton(i, false);
+  }
+
+  function applyChannels({ remount = true } = {}) {
+    audibleIndex = -1;
+    exitFocus();
+    for (let i = 0; i < 4; i++) {
+      refreshCardMeta(i);
+      if (remount) mountIframe(i);
+    }
+  }
+
+  /* ─────────────── Timezone city tabs ─────────────── */
+  function buildCityList() {
+    cityList.innerHTML = CITIES.map(c => `
+      <button class="city-btn" type="button" role="tab" data-city="${c.id}" aria-selected="false">
+        <span class="city-top">
+          <span class="city-name">${esc(c.name)} <span class="city-code">${esc(c.code)}</span></span>
+          <span class="city-local" data-role="local">--:--</span>
+        </span>
+        <span class="city-remain" data-role="remain">--</span>
+        <span class="city-bar" aria-hidden="true"><i data-role="bar"></i></span>
+      </button>`).join('');
+    cityRefs = {};
+    cityList.querySelectorAll('.city-btn').forEach(btn => {
+      const id = btn.dataset.city;
+      cityRefs[id] = {
+        btn,
+        local: btn.querySelector('[data-role="local"]'),
+        remain: btn.querySelector('[data-role="remain"]'),
+        bar: btn.querySelector('[data-role="bar"]')
+      };
+      btn.addEventListener('click', () => selectCity(id));
+    });
+  }
+
+  function updateCityActive() {
+    Object.keys(cityRefs).forEach(id => {
+      const active = id === activeCityId;
+      cityRefs[id].btn.classList.toggle('active', active);
+      cityRefs[id].btn.setAttribute('aria-selected', active ? 'true' : 'false');
+    });
+  }
+
+  function updateCityMinis(now) {
+    const rems = {};
+    let maxRem = 1;
+    CITIES.forEach(c => {
+      const r = Math.max(0, c.targetMs - now);
+      rems[c.id] = r;
+      if (r > maxRem) maxRem = r;
+    });
+    CITIES.forEach(c => {
+      const ref = cityRefs[c.id];
+      if (!ref) return;
+      const r = rems[c.id];
+      const localDate = new Date(now + c.offset * 3600 * 1000);
+      ref.local.textContent = '현지 ' + pad2(localDate.getUTCHours()) + ':' + pad2(localDate.getUTCMinutes());
+      if (r <= 0) {
+        ref.remain.textContent = '🎉 새해 시작';
+        ref.bar.style.width = '100%';
+        ref.btn.classList.add('done');
+      } else {
+        ref.remain.textContent = formatMiniRemaining(r);
+        const pct = Math.max(4, Math.min(100, (r / maxRem) * 100));
+        ref.bar.style.width = pct.toFixed(1) + '%';
+        ref.btn.classList.remove('done');
+      }
+    });
+  }
+
+  function formatMiniRemaining(rem) {
+    const totalSec = Math.ceil(rem / 1000);
+    const days = Math.floor(totalSec / 86400);
+    const h = Math.floor((totalSec % 86400) / 3600);
+    const m = Math.floor((totalSec % 3600) / 60);
+    const s = totalSec % 60;
+    if (days > 0) return days + '일 ' + pad2(h) + ':' + pad2(m) + ':' + pad2(s);
+    return pad2(h) + ':' + pad2(m) + ':' + pad2(s);
+  }
+
+  function selectCity(id) {
+    if (!getCity(id) || id === activeCityId) return;
+    if (testEnd !== null) cancelTest(true);
+    activeCityId = id;
+    const city = getCity(id);
+    lastRemain[id] = city.targetMs - Date.now();
+    activeCityLabel.textContent = city.name + ' · ' + city.code + ' (' + city.label + ')';
+    targetTimeLabel.textContent = formatTargetDate(city);
+    updateCityActive();
+    updateClockNow();
+  }
+
+  /* ─────────────── Countdown ─────────────── */
+  function updateClockNow() {
+    const city = getCity(activeCityId);
+    const now = Date.now();
+    const isTest = testEnd !== null;
+    const target = isTest ? testEnd : city.targetMs;
+    const remain = target - now;
+    renderCountdown(remain, isTest);
+    updateCityMinis(now);
+    const kst = new Date(now + 9 * 3600 * 1000);
+    topClock.textContent = 'KST ' + pad2(kst.getUTCHours()) + ':' + pad2(kst.getUTCMinutes()) + ':' + pad2(kst.getUTCSeconds());
+  }
+
+  function renderCountdown(remain, isTest) {
+    const clamped = Math.max(0, remain);
+    const totalTenths = remain > 0 ? Math.ceil(remain / 100) : 0;
+    const days = Math.floor(totalTenths / 864000);
+    const hours = Math.floor((totalTenths % 864000) / 36000);
+    const mins = Math.floor((totalTenths % 36000) / 600);
+    const secs = Math.floor((totalTenths % 600) / 10);
+    const tenths = totalTenths % 10;
+
+    const daysText = days > 99 ? String(days) : pad2(days);
+    const sig = daysText + '|' + hours + '|' + mins + '|' + secs + '|' + tenths + '|' + (remain > 0 && remain <= 10000) + '|' + isTest + '|' + (clamped === 0);
+    if (sig === lastClockText) return;
+    lastClockText = sig;
+
+    cdDays.textContent = daysText;
+    cdHours.textContent = pad2(hours);
+    cdMins.textContent = pad2(mins);
+    cdSecs.textContent = pad2(secs);
+    cdTenths.textContent = '.' + tenths;
+
+    countdownEl.classList.toggle('final-ten', remain > 0 && remain <= 10000);
+    countdownEl.classList.toggle('is-zero', clamped === 0);
+    countdownEl.classList.toggle('is-test', !!isTest);
+    countdownEl.setAttribute('aria-label', daysText + '일 ' + pad2(hours) + '시간 ' + pad2(mins) + '분 ' + pad2(secs) + '.' + tenths + '초');
+  }
+
+  function tick() {
+    const now = Date.now();
+    const city = getCity(activeCityId);
+    const isTest = testEnd !== null;
+    const key = isTest ? 'test' : activeCityId;
+    const target = isTest ? testEnd : city.targetMs;
+    const remain = target - now;
+
+    if (Object.prototype.hasOwnProperty.call(lastRemain, key)) {
+      const prev = lastRemain[key];
+      if (prev > 0 && remain <= 0) {
+        if (isTest) {
+          showCelebration('test');
+        } else {
+          showCelebration('real');
+        }
+      }
+    }
+    lastRemain[key] = remain;
+
+    renderCountdown(remain, isTest);
+    updateCityMinis(now);
+    const kst = new Date(now + 9 * 3600 * 1000);
+    topClock.textContent = 'KST ' + pad2(kst.getUTCHours()) + ':' + pad2(kst.getUTCMinutes()) + ':' + pad2(kst.getUTCSeconds());
+
+    window.requestAnimationFrame(tick);
+  }
+
+  /* ─────────────── 10-second test & celebration ─────────────── */
+  function startTest() {
+    if (testEnd !== null) return;
+    exitFocus();
+    testEnd = Date.now() + 10000;
+    lastRemain.test = testEnd - Date.now();
+    updateTestUI();
+    updateClockNow();
+  }
+
+  function cancelTest(silent) {
+    if (testEnd === null) return;
+    testEnd = null;
+    delete lastRemain.test;
+    updateTestUI();
+    updateClockNow();
+    if (!silent) showToast('10초 테스트를 취소했어요');
+  }
+
+  function updateTestUI() {
+    const running = testEnd !== null;
+    testNote.hidden = !running;
+    testBtn.textContent = running ? '테스트 취소' : '10초 테스트';
+    testBtn.classList.toggle('is-running', running);
+    if (running) {
+      targetTimeLabel.textContent = '10초 테스트 카운트다운';
+    } else {
+      targetTimeLabel.textContent = formatTargetDate(getCity(activeCityId));
+    }
+  }
+
+  function showCelebration(mode) {
+    // mode: 'real' | 'test' | 'preview'
+    celebrationMode = mode;
+    // If focus mode is open, close it first so overlay is clean.
+    exitFocus();
+    celebration.classList.add('show');
+    celebration.setAttribute('aria-hidden', 'false');
+    document.body.classList.add('celebrating');
+    clearTimeout(celebrationFocusTimer);
+    celebrationFocusTimer = window.setTimeout(() => {
+      const btn = $('closeCelebration');
+      if (btn) btn.focus({ preventScroll: true });
+    }, 120);
+    startFireworks(7000, { instantCount: 3 });
+  }
+
+  function hideCelebration() {
+    if (!celebration.classList.contains('show')) return;
+    celebration.classList.remove('show');
+    celebration.setAttribute('aria-hidden', 'true');
+    document.body.classList.remove('celebrating');
+    const wasMode = celebrationMode;
+    celebrationMode = null;
+    if (wasMode === 'test') {
+      testEnd = null;
+      delete lastRemain.test;
+      updateTestUI();
+      updateClockNow();
+    }
+  }
+
+  /* ─────────────── Fireworks canvas ─────────────── */
+  const fw = {
+    ctx: fireworksCanvas.getContext('2d'),
+    w: 0, h: 0, dpr: 1,
+    particles: [],
+    rockets: [],
+    running: false,
+    active: false,
+    launchUntil: 0,
+    nextLaunch: 0,
+    lastT: 0
+  };
+  const FW_COLORS = ['#ffd166', '#ff8a5c', '#ff6b9d', '#c084fc', '#818cf8', '#67e8f9', '#5eead4', '#fff3c4'];
+
+  function resizeFireworks() {
+    fw.dpr = Math.min(2, window.devicePixelRatio || 1);
+    fw.w = window.innerWidth;
+    fw.h = window.innerHeight;
+    fireworksCanvas.width = Math.max(1, Math.floor(fw.w * fw.dpr));
+    fireworksCanvas.height = Math.max(1, Math.floor(fw.h * fw.dpr));
+    fw.ctx.setTransform(fw.dpr, 0, 0, fw.dpr, 0, 0);
+  }
+  window.addEventListener('resize', resizeFireworks);
+
+  function hexToRgb(hex) {
+    const h = hex.replace('#', '');
+    const n = parseInt(h.length === 3 ? h.split('').map(c => c + c).join('') : h, 16);
+    return [(n >> 16) & 255, (n >> 8) & 255, n & 255];
+  }
+  const FW_RGB = FW_COLORS.map(hexToRgb);
+
+  function randomFwColor() {
+    return FW_RGB[(Math.random() * FW_RGB.length) | 0];
+  }
+
+  function spawnBurst(x, y, opts = {}) {
+    const count = opts.count || (58 + Math.floor(Math.random() * 34));
+    const baseSpeed = opts.speed || (2.0 + Math.random() * 2.3);
+    const rgb = opts.rgb || randomFwColor();
+    const ring = opts.ring || false;
+    for (let i = 0; i < count; i++) {
+      const angle = (Math.PI * 2 * i) / count + (Math.random() - 0.5) * 0.22;
+      const speed = ring ? baseSpeed : baseSpeed * (0.3 + Math.random() * 0.95);
+      const life = (ring ? 46 : 34) + Math.random() * 36;
+      fw.particles.push({
+        x, y,
+        px: x, py: y,
+        vx: Math.cos(angle) * speed,
+        vy: Math.sin(angle) * speed,
+        life, maxLife: life,
+        size: 1.1 + Math.random() * 1.7,
+        drag: 0.988,
+        gravity: 0.055 + Math.random() * 0.035,
+        rgb,
+        twinkle: Math.random() < 0.3
+      });
+    }
+    // a few bright center sparks
+    for (let i = 0; i < 10; i++) {
+      const a = Math.random() * Math.PI * 2;
+      const s = Math.random() * 1.2;
+      fw.particles.push({
+        x, y, px: x, py: y,
+        vx: Math.cos(a) * s, vy: Math.sin(a) * s,
+        life: 28 + Math.random() * 20, maxLife: 48,
+        size: 2.1 + Math.random() * 1.2,
+        drag: 0.99, gravity: 0.02,
+        rgb: [255, 244, 210], twinkle: false
+      });
+    }
+  }
+
+  function spawnRocket() {
+    const x = fw.w * (0.12 + Math.random() * 0.76);
+    const y = fw.h + 12;
+    const targetY = fw.h * (0.16 + Math.random() * 0.34);
+    const vy = -(Math.sqrt(Math.max(1, (y - targetY) * 0.115)) * (1.02 + Math.random() * 0.13));
+    fw.rockets.push({
+      x, y, px: x, py: y,
+      vx: (Math.random() - 0.5) * 0.8,
+      vy,
+      targetY,
+      rgb: randomFwColor(),
+      size: 1.5 + Math.random() * 0.7,
+      trail: []
+    });
+  }
+
+  function startFireworks(duration = 3000, opts = {}) {
+    if (!fw.w || !fw.h) resizeFireworks();
+    fw.active = true;
+    fireworksCanvas.classList.add('active');
+    const now = performance.now();
+    fw.launchUntil = Math.max(fw.launchUntil || 0, now + duration);
+    fw.nextLaunch = 0;
+    const instant = opts.instantCount == null ? 1 : opts.instantCount;
+    for (let i = 0; i < instant; i++) {
+      const x = fw.w * (0.2 + Math.random() * 0.6);
+      const y = fw.h * (0.22 + Math.random() * 0.3);
+      spawnBurst(x, y, { count: 74 + Math.floor(Math.random() * 28), speed: 2.4 + Math.random() * 1.8 });
+    }
+    if (!fw.running) {
+      fw.running = true;
+      fw.lastT = performance.now();
+      window.requestAnimationFrame(fireworksFrame);
+    }
+  }
+
+  function fireworksFrame(t) {
+    const dt = Math.min(34, Math.max(8, t - fw.lastT)) / 16.6667;
+    fw.lastT = t;
+
+    // Launch rockets on a schedule while active.
+    if (t < fw.launchUntil && t >= fw.nextLaunch) {
+      spawnRocket();
+      if (Math.random() < 0.36) spawnRocket();
+      fw.nextLaunch = t + 110 + Math.random() * 160;
+    }
+
+    const ctx = fw.ctx;
+    // Transparent trail fade (keeps page visible underneath).
+    ctx.save();
+    ctx.globalCompositeOperation = 'destination-out';
+    ctx.fillStyle = 'rgba(0,0,0,' + Math.min(0.35, 0.13 * dt) + ')';
+    ctx.fillRect(0, 0, fw.w, fw.h);
+    ctx.restore();
+
+    ctx.save();
+    ctx.globalCompositeOperation = 'lighter';
+    ctx.lineCap = 'round';
+
+    // Rockets
+    for (let i = fw.rockets.length - 1; i >= 0; i--) {
+      const r = fw.rockets[i];
+      r.px = r.x; r.py = r.y;
+      r.x += r.vx * dt;
+      r.y += r.vy * dt;
+      r.vy += 0.15 * dt;
+      const [R, G, B] = r.rgb;
+      ctx.strokeStyle = 'rgba(' + R + ',' + G + ',' + B + ',0.88)';
+      ctx.lineWidth = r.size;
+      ctx.beginPath();
+      ctx.moveTo(r.px, r.py);
+      ctx.lineTo(r.x, r.y);
+      ctx.stroke();
+      if (r.vy >= -1.4 || r.y <= r.targetY) {
+        spawnBurst(r.x, r.y, { rgb: r.rgb, count: 68 + Math.floor(Math.random() * 36), speed: 2.2 + Math.random() * 2.1, ring: Math.random() < 0.24 });
+        fw.rockets.splice(i, 1);
+      }
+    }
+
+    // Particles
+    for (let i = fw.particles.length - 1; i >= 0; i--) {
+      const p = fw.particles[i];
+      p.px = p.x; p.py = p.y;
+      p.vx *= Math.pow(p.drag, dt);
+      p.vy = p.vy * Math.pow(p.drag, dt) + p.gravity * dt;
+      p.x += p.vx * dt;
+      p.y += p.vy * dt;
+      p.life -= dt;
+      if (p.life <= 0 || p.y > fw.h + 40) {
+        fw.particles.splice(i, 1);
+        continue;
+      }
+      const a = Math.max(0, Math.min(1, p.life / p.maxLife));
+      let alpha = a;
+      if (p.twinkle && a < 0.65) alpha = a * (0.45 + Math.random() * 0.55);
+      const [R, G, B] = p.rgb;
+      ctx.strokeStyle = 'rgba(' + R + ',' + G + ',' + B + ',' + alpha.toFixed(3) + ')';
+      ctx.lineWidth = p.size * (0.45 + a * 0.7);
+      ctx.beginPath();
+      ctx.moveTo(p.px, p.py);
+      ctx.lineTo(p.x, p.y);
+      ctx.stroke();
+    }
+    ctx.restore();
+
+    if (t < fw.launchUntil || fw.rockets.length || fw.particles.length) {
+      window.requestAnimationFrame(fireworksFrame);
+    } else {
+      fw.running = false;
+      fw.active = false;
+      fireworksCanvas.classList.remove('active');
+      fw.ctx.save();
+      fw.ctx.setTransform(1, 0, 0, 1, 0, 0);
+      fw.ctx.clearRect(0, 0, fireworksCanvas.width, fireworksCanvas.height);
+      fw.ctx.restore();
+      resizeFireworks();
+    }
+  }
+
+  /* ─────────────── Share ─────────────── */
+  async function copyText(text) {
+    try {
+      if (navigator.clipboard && window.isSecureContext) {
+        await navigator.clipboard.writeText(text);
+        return true;
+      }
+    } catch (e) { /* fall back */ }
+    try {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.setAttribute('readonly', '');
+      ta.style.cssText = 'position:fixed;left:-9999px;top:0;opacity:0;';
+      document.body.appendChild(ta);
+      ta.focus();
+      ta.select();
+      const ok = document.execCommand('copy');
+      ta.remove();
+      return ok;
+    } catch (e) { return false; }
+  }
+
+  async function sharePage() {
+    const data = {
+      title: '2027 새해 카운트다운 · 뉴스 라이브 4',
+      text: '2027년 새해까지 남은 시간, 같이 세자! 🎆',
+      url: window.location.href
+    };
+    const isTouchMobile = /Android|iPhone|iPad|iPod/i.test(navigator.userAgent) ||
+      (navigator.maxTouchPoints > 0 && window.matchMedia && window.matchMedia('(pointer: coarse)').matches);
+    if (isTouchMobile && navigator.share && typeof navigator.share === 'function') {
+      try {
+        await navigator.share(data);
+        return;
+      } catch (e) {
+        if (e && e.name === 'AbortError') return;
+      }
+    }
+    const ok = await copyText(data.url);
+    if (ok) {
+      showToast('링크를 복사했어요! 친구에게 붙여넣어 보내세요');
+      return;
+    }
+    if (navigator.share && typeof navigator.share === 'function') {
+      try { await navigator.share(data); return; } catch (e) { /* fall through */ }
+    }
+    showToast('주소창의 링크를 복사해 공유해 주세요');
+  }
+
+  /* ─────────────── Settings ─────────────── */
+  function livePageFor(ch) {
+    if (ch && ch.channelId) return 'https://www.youtube.com/channel/' + ch.channelId + '/live';
+    const known = KNOWN_CHANNELS[normName(ch && ch.name)];
+    if (known) return 'https://www.youtube.com/channel/' + known.channelId + '/live';
+    return null;
+  }
+
+  function renderChannelEditors(data) {
+    channelEditors.innerHTML = data.map((ch, i) => {
+      const live = livePageFor(ch);
+      return `
+      <div class="channel-editor" data-index="${i}">
+        <div class="slot-num">${pad2(i + 1)}</div>
+        <div class="editor-body">
+          <div class="field-grid">
+            <div class="field">
+              <label for="chName${i}">채널 이름</label>
+              <input id="chName${i}" data-role="name" type="text" maxlength="40" value="${esc(ch.name)}" placeholder="예: YTN">
+            </div>
+            <div class="field">
+              <label for="chUrl${i}">YouTube 주소 또는 영상 ID</label>
+              <input id="chUrl${i}" data-role="url" type="text" value="${esc('https://www.youtube.com/watch?v=' + ch.videoId)}" placeholder="https://www.youtube.com/watch?v=..." spellcheck="false" autocomplete="off">
+            </div>
+          </div>
+          <div class="editor-foot">
+            <a class="live-link" data-role="live" href="${esc(live || '#')}" target="_blank" rel="noopener" ${live ? '' : 'hidden'}>공식 라이브 페이지 열기 <svg class="ico" aria-hidden="true"><use href="#i-external"/></svg></a>
+            <span class="field-error" data-role="error" aria-live="polite"></span>
+          </div>
+        </div>
+      </div>`;
+    }).join('');
+    channelEditors.querySelectorAll('.channel-editor').forEach(row => {
+      const idx = Number(row.dataset.index);
+      const nameInput = row.querySelector('[data-role="name"]');
+      nameInput.addEventListener('input', () => {
+        const live = row.querySelector('[data-role="live"]');
+        const known = KNOWN_CHANNELS[normName(nameInput.value)];
+        if (known) {
+          live.href = 'https://www.youtube.com/channel/' + known.channelId + '/live';
+          live.hidden = false;
+        } else {
+          live.hidden = true;
+          live.href = '#';
+        }
+        const err = row.querySelector('[data-role="error"]');
+        if (err) err.textContent = '';
+      });
+      const urlInput = row.querySelector('[data-role="url"]');
+      urlInput.addEventListener('input', () => {
+        urlInput.classList.remove('invalid');
+        const err = row.querySelector('[data-role="error"]');
+        if (err) err.textContent = '';
+      });
+    });
+  }
+
+  function openSettings() {
+    exitFocus();
+    renderChannelEditors(channelState);
+    settingsOpen = true;
+    settingsModal.classList.add('open');
+    settingsModal.setAttribute('aria-hidden', 'false');
+    window.setTimeout(() => {
+      const first = channelEditors.querySelector('input');
+      if (first) first.focus({ preventScroll: true });
+    }, 80);
+  }
+
+  function closeSettings() {
+    if (!settingsOpen) return;
+    settingsOpen = false;
+    settingsModal.classList.remove('open');
+    settingsModal.setAttribute('aria-hidden', 'true');
+    const btn = $('settingsBtn');
+    if (btn) btn.focus({ preventScroll: true });
+  }
+
+  function resetSettingsToDefaults() {
+    renderChannelEditors(DEFAULT_CHANNELS.map(x => ({ ...x })));
+    showToast('기본 채널을 불러왔어요. 저장을 눌러 적용하세요');
+  }
+
+  function saveSettings() {
+    const next = [];
+    let firstBad = null;
+    channelEditors.querySelectorAll('.channel-editor').forEach(row => {
+      const i = Number(row.dataset.index);
+      const nameInput = row.querySelector('[data-role="name"]');
+      const urlInput = row.querySelector('[data-role="url"]');
+      const err = row.querySelector('[data-role="error"]');
+      const name = (nameInput.value || '').trim() || DEFAULT_CHANNELS[i].name;
+      const id = parseYouTubeInput(urlInput.value);
+      if (!id) {
+        urlInput.classList.add('invalid');
+        err.textContent = '영상 주소(watch?v=..., youtu.be/..., /live/...) 또는 11자리 영상 ID를 넣어 주세요.';
+        if (!firstBad) firstBad = urlInput;
+        return;
+      }
+      const known = KNOWN_CHANNELS[normName(name)];
+      next[i] = {
+        name: name.slice(0, 40),
+        tag: known ? known.tag : '뉴스 라이브',
+        videoId: id,
+        channelId: known ? known.channelId : null
+      };
+    });
+    if (firstBad) {
+      firstBad.focus();
+      showToast('주소를 확인해 주세요');
+      return;
+    }
+    if (next.length !== 4 || next.some(x => !x)) {
+      showToast('4개 채널을 모두 확인해 주세요');
+      return;
+    }
+    channelState = next;
+    safeStorageSet(JSON.stringify(channelState));
+    applyChannels({ remount: true });
+    closeSettings();
+    showToast('채널 설정을 저장했어요');
+  }
+
+  /* ─────────────── YouTube IFrame API bootstrap ─────────────── */
+  window.onYouTubeIframeAPIReady = function () {
+    ytApiReady = true;
+    ytApiFailed = false;
+    for (let i = 0; i < 4; i++) {
+      if (!players[i]) createApiPlayer(i);
+    }
+  };
+
+  function loadYouTubeApi() {
+    const tag = document.createElement('script');
+    tag.src = 'https://www.youtube.com/iframe_api';
+    tag.async = true;
+    tag.onerror = () => { ytApiFailed = true; createFallbackAll(); };
+    document.head.appendChild(tag);
+    // Fallback: if the API is blocked or slow, use plain embeds and postMessage commands.
+    window.setTimeout(() => {
+      if (!ytApiReady) {
+        ytApiFailed = true;
+        createFallbackAll();
+      }
+    }, 4500);
+  }
+
+  /* ─────────────── Event wiring ─────────────── */
+  function bindEvents() {
+    $('fireworksBtn').addEventListener('click', () => {
+      startFireworks(2600, { instantCount: 2 });
+    });
+    $('shareBtn').addEventListener('click', sharePage);
+    $('settingsBtn').addEventListener('click', openSettings);
+    $('testBtn').addEventListener('click', () => {
+      if (testEnd !== null) cancelTest(false);
+      else startTest();
+    });
+    $('previewBtn').addEventListener('click', () => {
+      exitFocus();
+      showCelebration('preview');
+    });
+    $('closeCelebration').addEventListener('click', hideCelebration);
+    $('closeCelebrationX').addEventListener('click', hideCelebration);
+    celebration.addEventListener('click', (e) => {
+      if (e.target === celebration) hideCelebration();
+    });
+    $('closeSettings').addEventListener('click', closeSettings);
+    $('cancelSettings').addEventListener('click', closeSettings);
+    $('resetDefaults').addEventListener('click', resetSettingsToDefaults);
+    $('saveSettings').addEventListener('click', saveSettings);
+    settingsModal.addEventListener('click', (e) => {
+      if (e.target === settingsModal) closeSettings();
+    });
+    focusBackdrop.addEventListener('click', exitFocus);
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        if (celebration.classList.contains('show')) { hideCelebration(); e.preventDefault(); return; }
+        if (settingsOpen) { closeSettings(); e.preventDefault(); return; }
+        if (focusedIndex !== null) { exitFocus(); e.preventDefault(); return; }
+      }
+    });
+  }
+
+  /* ─────────────── Init ─────────────── */
+  function init() {
+    buildCityList();
+    updateCityActive();
+    activeCityLabel.textContent = getCity(activeCityId).name + ' · ' + getCity(activeCityId).code + ' (' + getCity(activeCityId).label + ')';
+    targetTimeLabel.textContent = formatTargetDate(getCity(activeCityId));
+    buildNewsCards();
+    bindEvents();
+    resizeFireworks();
+    // Do not celebrate immediately if the page opens after midnight.
+    const now = Date.now();
+    lastRemain[activeCityId] = getCity(activeCityId).targetMs - now;
+    updateTestUI();
+    updateClockNow();
+    loadYouTubeApi();
+    window.requestAnimationFrame(tick);
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', init, { once: true });
+  } else {
+    init();
+  }
+})();
+</script>
+</body>
+</html>
